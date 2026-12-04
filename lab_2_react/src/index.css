@@ -1,0 +1,4 @@
+@import "tailwindcss";
+
+/* dark: вмикається класом .dark на обгортці застосунку, а не системною темою */
+@custom-variant dark (&:where(.dark, .dark *));

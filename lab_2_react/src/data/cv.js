@@ -30,6 +30,7 @@ export const cv = {
     { id: 'education', label: 'Освіта' },
     { id: 'skills', label: 'Навички' },
     { id: 'projects', label: 'Практика' },
+    { id: 'reviews', label: 'Відгуки' },
     { id: 'certificates', label: 'Сертифікати' },
     { id: 'languages', label: 'Мови' },
     { id: 'contact', label: 'Написати мені' },

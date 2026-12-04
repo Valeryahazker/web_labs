@@ -1,0 +1,683 @@
+/* ==========================================================================
+   styles.css - зовнішня таблиця стилів резюме (ЛР3-ЛР4)
+
+   Зміст:
+   1. Змінні: кольори світлої й темної теми, радіус, тінь
+   2. Базові стилі та блокова модель
+   3. Шапка: аватар, контакти, навігація, перемикач теми
+   4. Макет сторінки (CSS Grid)
+   5. Картки розділів
+   6. Записи досвіду й освіти
+   7. Навички, проєкти, відгуки
+   8. Кнопки, форма і модальне вікно
+   9. Підвал з інформацією про систему
+   10. Адаптивність
+   ========================================================================== */
+
+/* 1. Змінні --------------------------------------------------------------- */
+
+/* Світла тема (за замовчуванням) */
+:root {
+  color-scheme: light;
+  --color-ink: #1b2433;          /* основний текст */
+  --color-muted: #556070;        /* другорядний текст */
+  --color-heading: #1f2a44;      /* заголовки */
+  --color-navy: #1f2a44;         /* колір аватара */
+  --color-accent: #0b6bb5;       /* посилання й акценти */
+  --color-accent-light: #7cc4ff; /* світлий акцент з аватара */
+  --color-bg: #eef2f7;           /* фон сторінки */
+  --color-card: #fff;            /* фон карток */
+  --color-soft: #f6f9fc;         /* фон плиток і відгуків */
+  --color-line: #d8e0ea;         /* рамки та лінії */
+  --color-field: #fff;           /* фон полів форми */
+  --color-focus: rgb(124 196 255 / 45%);
+  --color-header-from: #1f2a44;  /* градієнт шапки */
+  --color-header-to: #17385c;
+  --color-button: #0b6bb5;
+  --color-button-hover: #1f2a44;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgb(16 24 40 / 5%), 0 8px 24px rgb(16 24 40 / 6%);
+}
+
+/* Темна тема: script.js ставить на <html> атрибут data-theme="dark",
+   і ті самі змінні отримують інші значення */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-ink: #e3e9f2;
+  --color-muted: #9fadbf;
+  --color-heading: #eef4fb;
+  --color-accent: #6cb6f5;
+  --color-bg: #0e1521;
+  --color-card: #162030;
+  --color-soft: #1c2839;
+  --color-line: #2b3a4f;
+  --color-field: #111a28;
+  --color-focus: rgb(124 196 255 / 30%);
+  --color-header-from: #0a101c;
+  --color-header-to: #112a46;
+  --color-button-hover: #0a5a99;
+  --shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 8px 24px rgb(0 0 0 / 35%);
+}
+
+/* 2. Базові стилі та блокова модель --------------------------------------- */
+
+/* border-box: width і height включають padding і border,
+   тому відступи всередині картки не збільшують її розмір */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--color-ink);
+  background-color: var(--color-bg);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--color-accent-light);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Селектор атрибута: зовнішні посилання позначаються стрілкою */
+a[href^="https://"]::after {
+  content: " ↗";
+  font-size: 0.8em;
+}
+
+abbr[title] {
+  text-decoration: underline dotted;
+  cursor: help;
+}
+
+li::marker {
+  color: var(--color-accent);
+}
+
+.container {
+  width: 100%;
+  max-width: 1040px;
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: 20px;
+  padding-left: 20px;
+}
+
+/* 3. Шапка ---------------------------------------------------------------- */
+
+.site-header {
+  color: #fff;
+  background: linear-gradient(135deg, var(--color-header-from), var(--color-header-to));
+}
+
+.header-main {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-top: 40px;
+  padding-bottom: 32px;
+}
+
+.avatar {
+  flex-shrink: 0;
+  border: 4px solid rgb(124 196 255 / 60%);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 30%);
+}
+
+.header-info h1 {
+  margin: 0;
+  font-size: 2.4rem;
+}
+
+.tagline {
+  margin: 6px 0 0;
+  font-size: 1.1rem;
+  color: #c9dcf2;
+}
+
+address {
+  font-style: normal;
+}
+
+.contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contacts li {
+  padding: 4px 12px;
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: 999px;
+  background-color: rgb(255 255 255 / 7%);
+  font-size: 0.9rem;
+}
+
+.contacts a {
+  color: var(--color-accent-light);
+}
+
+.site-nav {
+  border-top: 1px solid rgb(255 255 255 / 12%);
+  background-color: rgb(0 0 0 / 15%);
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  list-style: none;
+}
+
+.site-nav a {
+  display: block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  color: #dbe7f5;
+}
+
+.site-nav a:hover {
+  color: var(--color-navy);
+  background-color: var(--color-accent-light);
+  text-decoration: none;
+}
+
+/* Перемикач теми в правому верхньому куті шапки */
+.theme-toggle {
+  flex-shrink: 0;
+  align-self: flex-start;
+  margin-left: auto;
+  padding: 6px 14px;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.95rem;
+  color: #fff;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  background-color: rgb(255 255 255 / 14%);
+}
+
+.theme-toggle:focus-visible {
+  outline: 3px solid var(--color-accent-light);
+  outline-offset: 2px;
+}
+
+/* 4. Макет сторінки ------------------------------------------------------- */
+
+/* Дві рівні колонки. minmax(0, 1fr) не дає довгому слову
+   чи посиланню розштовхати колонку ширше за її частку */
+.layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  padding-top: 32px;
+  padding-bottom: 48px;
+}
+
+/* Селектори ID: ці розділи займають обидві колонки */
+#about,
+#experience,
+#projects,
+#reviews,
+#contact {
+  grid-column: 1 / -1;
+}
+
+/* 5. Картки --------------------------------------------------------------- */
+
+.card {
+  margin: 0;
+  padding: 24px 28px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background-color: var(--color-card);
+  box-shadow: var(--shadow);
+}
+
+/* :target - розділ, на який щойно перейшли з навігації */
+.card:target {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 4px var(--color-focus), var(--shadow);
+}
+
+.card h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  font-size: 1.3rem;
+  color: var(--color-heading);
+}
+
+/* Акцентна смужка перед заголовком розділу */
+.card h2::before {
+  content: "";
+  width: 6px;
+  height: 22px;
+  border-radius: 3px;
+  background-color: var(--color-accent);
+}
+
+.card p {
+  margin: 0 0 10px;
+}
+
+.card p:last-child {
+  margin-bottom: 0;
+}
+
+/* 6. Записи досвіду й освіти: вертикальна лінія з точками ----------------- */
+
+.entry {
+  position: relative;
+  padding: 0 0 22px 24px;
+  border-left: 2px solid var(--color-line);
+}
+
+.entry:last-child {
+  padding-bottom: 0;
+}
+
+/* Точка на лінії, позиціюється відносно .entry */
+.entry::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: -8px;
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--color-accent);
+  border-radius: 50%;
+  background-color: var(--color-card);
+}
+
+.entry h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--color-heading);
+}
+
+.entry .meta {
+  margin: 2px 0 8px;
+  font-size: 0.92rem;
+  color: var(--color-muted);
+}
+
+.entry ul,
+.bullets {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.entry li + li,
+.bullets li + li {
+  margin-top: 4px;
+}
+
+/* 7. Навички, проєкти, відгуки -------------------------------------------- */
+
+.skills {
+  margin: 0;
+}
+
+.skills dt {
+  font-weight: 600;
+  color: var(--color-heading);
+}
+
+.skills dd {
+  margin: 2px 0 12px;
+  color: var(--color-muted);
+}
+
+.skills dd:last-child {
+  margin-bottom: 0;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tiles li {
+  padding: 14px 16px;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  background-color: var(--color-soft);
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tiles li:hover {
+  border-color: var(--color-accent-light);
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+
+.tiles a,
+.tiles strong {
+  font-weight: 600;
+}
+
+.tiles strong {
+  color: var(--color-heading);
+}
+
+.reviews-status {
+  color: var(--color-muted);
+}
+
+/* Скільки карток вміститься в ряд, стільки й буде колонок */
+.reviews {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.review {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 18px;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background-color: var(--color-soft);
+}
+
+.review h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  color: var(--color-heading);
+}
+
+.review blockquote {
+  flex-grow: 1;
+  margin: 0 0 12px;
+  padding-left: 12px;
+  border-left: 3px solid var(--color-accent-light);
+  font-style: italic;
+  color: var(--color-muted);
+}
+
+/* Тексти з JSONPlaceholder починаються з малої літери */
+.review h3::first-letter,
+.review blockquote::first-letter {
+  text-transform: uppercase;
+}
+
+.review-author {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+/* 8. Кнопки, форма і модальне вікно --------------------------------------- */
+
+.button {
+  padding: 10px 24px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background-color: var(--color-button);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.button:hover {
+  background-color: var(--color-button-hover);
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--color-accent-light);
+  outline-offset: 2px;
+}
+
+.button-secondary {
+  border-color: var(--color-line);
+  color: var(--color-ink);
+  background-color: transparent;
+}
+
+.button-secondary:hover {
+  background-color: var(--color-soft);
+}
+
+.contact-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.contact-form p {
+  margin: 0;
+}
+
+/* Телефон і повідомлення займають усю ширину форми */
+.contact-form p:nth-of-type(n + 3) {
+  grid-column: 1 / -1;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  font: inherit;
+  color: inherit;
+  background-color: var(--color-field);
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--color-accent);
+  outline: none;
+  box-shadow: 0 0 0 4px var(--color-focus);
+}
+
+/* Поле, яке користувач заповнив неправильно */
+input:user-invalid,
+textarea:user-invalid {
+  border-color: #c2410c;
+}
+
+/* <dialog> браузер сам центрує, затемнює фон і закриває клавішею Esc */
+.dialog {
+  width: min(560px, calc(100% - 32px));
+  padding: 24px 28px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  color: var(--color-ink);
+  background-color: var(--color-card);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 35%);
+}
+
+.dialog::backdrop {
+  background-color: rgb(10 16 28 / 60%);
+  backdrop-filter: blur(3px);
+}
+
+.dialog h2 {
+  margin: 0;
+  font-size: 1.3rem;
+  color: var(--color-heading);
+}
+
+.dialog-note {
+  margin: 6px 0 18px;
+  font-size: 0.92rem;
+  color: var(--color-muted);
+}
+
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: 10px;
+}
+
+/* 9. Підвал --------------------------------------------------------------- */
+
+.site-footer {
+  padding: 0 20px 40px;
+  font-size: 0.9rem;
+  text-align: center;
+  color: var(--color-muted);
+}
+
+.site-footer p {
+  margin: 4px 0;
+}
+
+.system-info {
+  max-width: 1000px;
+  margin: 0 auto 24px;
+  padding: 20px 24px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background-color: var(--color-card);
+  text-align: left;
+}
+
+.system-info h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--color-heading);
+}
+
+.system-info p {
+  margin: 2px 0 14px;
+}
+
+/* Дві колонки: назва поля за шириною найдовшої назви, значення - решта */
+.system-info-list {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 6px 18px;
+  margin: 0;
+}
+
+.system-info-list dt {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.system-info-list dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* 10. Адаптивність -------------------------------------------------------- */
+
+/* Вузькі екрани: одна колонка, шапка вертикально */
+@media (max-width: 760px) {
+  .header-main {
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 28px;
+    text-align: center;
+  }
+
+  .header-info h1 {
+    font-size: 2rem;
+  }
+
+  .contacts,
+  .site-nav ul {
+    justify-content: center;
+  }
+
+  .theme-toggle {
+    align-self: center;
+    margin-left: 0;
+  }
+
+  .layout,
+  .tiles,
+  .contact-form,
+  .system-info-list {
+    grid-template-columns: 1fr;
+  }
+
+  .layout {
+    gap: 16px;
+    padding-top: 20px;
+  }
+
+  .card,
+  .dialog {
+    padding: 20px;
+  }
+
+  .system-info-list dd {
+    margin-bottom: 8px;
+  }
+}
+
+/* Якщо в системі вимкнено анімації, прокрутка без плавності */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
