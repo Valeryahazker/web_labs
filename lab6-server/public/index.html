@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Резюме Андрія Савченка, студента кібербезпеки">
+  <meta name="author" content="Андрій Савченко">
+  <title>Андрій Савченко - резюме</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Зовнішні стилі: основна частина оформлення -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Внутрішні стилі: версія для друку, потрібна лише цій сторінці -->
+  <style>
+    @media print {
+      :root[data-theme] {
+        color-scheme: light;
+        --color-ink: #1b2433;
+        --color-muted: #556070;
+        --color-heading: #1f2a44;
+        --color-accent: #0b6bb5;
+        --color-bg: #fff;
+        --color-card: #fff;
+        --color-soft: #f6f9fc;
+        --color-line: #d8e0ea;
+      }
+
+      .site-header {
+        color: #000;
+        background: none;
+      }
+
+      .tagline,
+      .contacts a {
+        color: #000;
+      }
+
+      .contacts li {
+        border-color: #bbb;
+      }
+
+      .status {
+        color: #000;
+        border-color: #bbb;
+        background: none;
+      }
+
+      .site-nav,
+      #contact,
+      .system-info,
+      .site-footer p:last-child {
+        display: none;
+      }
+
+      .card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+
+      a[href^="https://"]::after {
+        content: " (" attr(href) ")";
+        overflow-wrap: anywhere;
+      }
+    }
+  </style>
+
+  <!-- Внутрішній скрипт: тема за часом доби ставиться ще до показу сторінки,
+       тому вночі світла тема не блимає перед темною -->
+  <script>
+    {
+      const hour = new Date().getHours()
+      document.documentElement.dataset.theme = hour >= 7 && hour < 21 ? 'light' : 'dark'
+    }
+  </script>
+
+  <!-- Зовнішній скрипт: уся інша логіка сторінки, defer - після розбору HTML -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header id="top" class="site-header">
+    <div class="container header-main">
+      <!-- Вбудований (inline) стиль: одноразове правило для аватара -->
+      <img class="avatar" src="avatar.svg" alt="Аватар Андрія Савченка" width="120" height="120"
+           style="border-radius: 50%;">
+      <div class="header-info">
+        <h1>Андрій Савченко</h1>
+        <p class="tagline">Студент кібербезпеки. Напрям: тестування на проникнення та red team</p>
+        <p class="status"><span class="status-dot" aria-hidden="true"></span>Відкритий до стажувань</p>
+        <address>
+          <ul class="contacts">
+            <li>Місто: Львів, Україна</li>
+            <li>Email: <a href="mailto:sandrij.prof@gmail.com">sandrij.prof@gmail.com</a></li>
+            <li>GitHub: <a href="https://github.com/Dwoe4ka">github.com/Dwoe4ka</a></li>
+            <li>
+              LinkedIn:
+              <a href="https://www.linkedin.com/in/андрій-савченко-500928382">linkedin.com/in/андрій-савченко-500928382</a>
+            </li>
+          </ul>
+        </address>
+      </div>
+      <button type="button" class="theme-toggle" id="theme-toggle">Нічна тема</button>
+    </div>
+    <nav class="site-nav">
+      <ul class="container">
+        <li><a href="#about">Про мене</a></li>
+        <li><a href="#experience">Досвід</a></li>
+        <li><a href="#education">Освіта</a></li>
+        <li><a href="#skills">Навички</a></li>
+        <li><a href="#projects">Практика</a></li>
+        <li><a href="#reviews">Відгуки</a></li>
+        <li><a href="#certificates">Сертифікати</a></li>
+        <li><a href="#languages">Мови</a></li>
+        <li><a href="#contact">Написати мені</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container layout">
+    <section id="about" class="card">
+      <h2>Про мене</h2>
+      <p>
+        Студент другого курсу спеціальності «Кібербезпека» Національного університету
+        «Львівська політехніка». Маю базу з адміністрування Windows і Linux, мережевої
+        безпеки, безпеки вебзастосунків, хмарної безпеки
+        <abbr title="Amazon Web Services">AWS</abbr> та аналізу шкідливого програмного
+        забезпечення.
+      </p>
+      <p>
+        Розвиваюся в напрямі <strong>тестування на проникнення</strong> та
+        <em>red team</em>: проходжу навчальні лабораторії й беру участь у
+        <abbr title="Capture The Flag">CTF</abbr>-змаганнях. Відкритий до стажувань і посад
+        початкового рівня.
+      </p>
+    </section>
+
+    <section id="experience" class="card">
+      <h2>Досвід</h2>
+      <article class="entry">
+        <h3>Стажер з кібербезпеки, UnderDefense</h3>
+        <p class="meta"><time datetime="2026">2026</time>, 9 місяців. Напрями SOC і Security Consulting</p>
+        <ul>
+          <li>
+            Розгорнув Splunk, налаштував збір журналів Windows і Linux,
+            писав правила виявлення
+          </li>
+          <li>
+            Побудував конвеєр виявлення загроз в AWS: CloudTrail, GuardDuty і VPC Flow Logs
+            з передаванням подій у Splunk
+          </li>
+          <li>
+            Аналізував зразки шкідливого ПЗ для Windows і Linux,
+            готував звіти про інциденти
+          </li>
+          <li>Виконував тріаж сповіщень SOC і збагачення індикаторів компрометації</li>
+          <li>Працював над програмою відповідності вимогам у треку vCISO</li>
+        </ul>
+      </article>
+      <article class="entry">
+        <h3>Partnership Development, AIESEC у Львові</h3>
+        <p class="meta"><time datetime="2026">2026</time></p>
+        <ul>
+          <li>Шукав партнерів і домовлявся про бартерну співпрацю для бізнес-заходу</li>
+          <li>Захід на 130-150 учасників</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="education" class="card">
+      <h2>Освіта</h2>
+      <article class="entry">
+        <h3>Національний університет «Львівська політехніка»</h3>
+        <p class="meta">Бакалаврат, кібербезпека, 2025 - дотепер</p>
+        <p>
+          Інститут комп'ютерних технологій, автоматики та метрології,
+          кафедра захисту інформації
+        </p>
+      </article>
+      <article class="entry">
+        <h3>Коледж, електроінженерія</h3>
+        <p class="meta">Диплом за спеціальністю в галузі електроінженерії</p>
+        <p>Два роки на вершині рейтингу успішності</p>
+      </article>
+    </section>
+
+    <section id="skills" class="card">
+      <h2>Навички</h2>
+      <dl class="skills">
+        <dt>Безпека вебзастосунків</dt>
+        <dd>OWASP Top 10: SQL-ін'єкції, XSS, CSRF, SSRF, SSTI, IDOR, вразливості JWT</dd>
+        <dt>Системи та мережі</dt>
+        <dd>Адміністрування Windows і Linux, Active Directory, VLAN, маршрутизація, NAT</dd>
+        <dt>Моніторинг і реагування</dt>
+        <dd>Splunk (SPL), Sysmon, auditd, тріаж інцидентів</dd>
+        <dt>Хмарна безпека</dt>
+        <dd>AWS: CloudTrail, GuardDuty, S3, SNS, SQS</dd>
+        <dt>Аналіз програм</dt>
+        <dd>Ghidra, FLOSS, radare2, GDB, pwntools</dd>
+        <dt>Програмування</dt>
+        <dd>Python, C#, SQL, HTML, JavaScript</dd>
+        <dt>Інструменти</dt>
+        <dd>Git, Docker, Kali Linux, GNS3, Cisco Packet Tracer</dd>
+      </dl>
+    </section>
+
+    <section id="projects" class="card">
+      <h2>Практика та проєкти</h2>
+      <ul class="tiles">
+        <li>
+          <a href="https://portswigger.net/web-security">PortSwigger Web Security Academy</a>:
+          понад 30 лабораторних з вразливостей вебзастосунків
+        </li>
+        <li>
+          <a href="https://www.hackthebox.com">Hack The Box</a>:
+          навчальні машини, підвищення привілеїв у Linux і Windows
+        </li>
+        <li>
+          <a href="https://tryhackme.com">TryHackMe</a>:
+          кімнати з безпеки Active Directory і підвищення привілеїв
+        </li>
+        <li><strong>CTF</strong>: участь у двох змаганнях формату Capture The Flag</li>
+        <li>
+          <strong>BEST::HACKath0n</strong>: дашборд телеметрії БПЛА на Flask і Plotly
+          з перетворенням координат WGS-84 у локальну систему ENU
+        </li>
+        <li>
+          <strong>Домашня лабораторія</strong>: Kali Linux для практики з безпеки
+          бездротових мереж
+        </li>
+      </ul>
+    </section>
+
+    <section id="reviews" class="card">
+      <h2>Відгуки роботодавців</h2>
+      <!-- Список заповнює script.js даними з JSONPlaceholder -->
+      <p id="reviews-status" class="reviews-status" role="status">Завантаження відгуків...</p>
+      <ul id="reviews-list" class="reviews"></ul>
+    </section>
+
+    <section id="certificates" class="card">
+      <h2>Сертифікати та курси</h2>
+      <ul class="bullets">
+        <li>EY: комплаєнс-буткемп</li>
+        <li>
+          Prometheus: «Безпека в інтернеті під час війни: практичний курс», 2026
+          (<a href="https://certs.prometheus.org.ua/cert/dc333ae2dc6e4c9ca402f32f6f472bdd"
+          >перевірити сертифікат</a>)
+        </li>
+      </ul>
+    </section>
+
+    <section id="languages" class="card">
+      <h2>Мови</h2>
+      <ul class="bullets">
+        <li>Українська: рідна</li>
+        <li>Англійська: робочий рівень</li>
+        <li>Японська: початковий рівень, готуюся до JLPT</li>
+      </ul>
+    </section>
+
+    <section id="contact" class="card">
+      <h2>Написати мені</h2>
+      <p>
+        Маєте пропозицію стажування чи роботи? Форма відкриється у вікні,
+        а повідомлення збережеться на моєму сервері.
+      </p>
+      <button type="button" class="button" id="feedback-open">Відкрити форму</button>
+    </section>
+  </main>
+
+  <!-- Модальне вікно: script.js відкриває його через хвилину або кнопкою вище,
+       а надіслану форму передає на сервер запитом POST /api/contact -->
+  <dialog id="feedback-dialog" class="dialog" aria-labelledby="feedback-title">
+    <h2 id="feedback-title">Написати мені</h2>
+    <p class="dialog-note">Повідомлення зберігається на моєму Node.js-сервері.</p>
+    <!-- novalidate: браузер не блокує надсилання, усі дані перевіряє сервер -->
+    <form class="contact-form" id="contact-form" novalidate>
+      <p>
+        <label for="name">Ім'я</label>
+        <input type="text" id="name" name="name" autocomplete="name"
+               placeholder="Ваше ім'я" maxlength="100" required>
+      </p>
+      <p>
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="email"
+               placeholder="you@example.com" maxlength="254" required>
+      </p>
+      <p>
+        <label for="subject">Тема</label>
+        <input type="text" id="subject" name="subject" placeholder="Пропозиція стажування"
+               maxlength="150" required>
+      </p>
+      <p>
+        <label for="phone">Телефон <span class="optional">(необов'язково)</span></label>
+        <input type="tel" id="phone" name="phone" autocomplete="tel"
+               placeholder="+380 XX XXX XX XX" maxlength="30">
+      </p>
+      <p class="form-wide">
+        <label for="message">Повідомлення</label>
+        <textarea id="message" name="message" rows="5" maxlength="2000"
+                  required></textarea>
+      </p>
+      <p id="form-status" class="form-status form-wide" role="status" hidden></p>
+      <div class="dialog-actions">
+        <button type="submit" class="button">Надіслати</button>
+        <button type="button" class="button button-secondary"
+                id="feedback-close">Закрити</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="site-footer">
+    <section class="system-info" aria-labelledby="system-info-title">
+      <h2 id="system-info-title">Ваша система</h2>
+      <p>Ці дані сторінка зібрала й зберегла в localStorage вашого браузера.</p>
+      <dl id="storage-info" class="system-info-list"></dl>
+    </section>
+    <p>
+      © 2026 Андрій Савченко. Останнє оновлення:
+      <time datetime="2026-10-14">14 жовтня 2026</time>.
+    </p>
+    <p><a href="#top">На початок сторінки</a></p>
+  </footer>
+</body>
+</html>
